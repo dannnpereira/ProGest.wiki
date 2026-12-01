@@ -16,12 +16,24 @@ ERP (fábrica) ───┘
 
 ## No ar
 
+**Vercel + Render** (com HTTPS):
+
+| | Endereço |
+|---|---|
+| Site da Amaral Alambrados | https://progest-beryl.vercel.app |
+| Painel ProGest (ERP) | https://pro-gest-rho.vercel.app |
+| API (Render) | https://progest-backend-n2g6.onrender.com |
+
+A API no Render gratuito dorme sem uso: o primeiro acesso leva cerca de 30 segundos.
+
+**AWS EC2** (Docker Compose com Nginx + API + H2 em volume):
+
 | | Endereço |
 |---|---|
 | Site | http://3.131.112.22/ |
 | ERP | http://3.131.112.22/erp/ |
 
-EC2 da AWS com Docker Compose (Nginx + API + H2 em volume). Detalhes em [[Deploy]].
+Detalhes em [[Deploy]].
 
 ## Páginas da wiki
 

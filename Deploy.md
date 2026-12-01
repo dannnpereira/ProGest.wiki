@@ -1,6 +1,6 @@
 # Deploy
 
-## Produção atual: AWS EC2
+## AWS EC2
 
 | | Endereço |
 |---|---|
@@ -33,13 +33,21 @@ Para voltar a uma versão anterior, use `VERSAO=v<número da execução>` no `.e
 
 [`deploy/backup.sh`](https://github.com/dannnpereira/ProGest/blob/main/deploy/backup.sh) para a API por alguns segundos, copia o volume do H2 para `./backups` e mantém os 7 mais recentes. Para agendar todo dia às 3h: `0 3 * * * cd ~/ProGest && bash deploy/backup.sh` no `crontab -e`.
 
-## Alternativa: Render + Vercel + Supabase
+## Vercel + Render
+
+| | Endereço |
+|---|---|
+| Site da Amaral Alambrados | https://progest-beryl.vercel.app |
+| Painel ProGest (ERP) | https://pro-gest-rho.vercel.app |
+| API (Render) | https://progest-backend-n2g6.onrender.com |
+
+O Render gratuito desliga a API depois de um tempo sem uso; o primeiro acesso leva cerca de 30 segundos. Para conferir: [`/api/saude`](https://progest-backend-n2g6.onrender.com/api/saude) responde `{"status":"ok"}`.
 
 - API no **Render** (Blueprint em [`render.yaml`](https://github.com/dannnpereira/ProGest/blob/main/render.yaml)): [deploy/RENDER.md](https://github.com/dannnpereira/ProGest/blob/main/deploy/RENDER.md)
 - Site e ERP na **Vercel**, apontando para a API
 - Banco **PostgreSQL no Supabase**: [deploy/SUPABASE.md](https://github.com/dannnpereira/ProGest/blob/main/deploy/SUPABASE.md)
 
-> O Render gratuito bloqueia as portas de SMTP (25, 465, 587). Por isso o e-mail de nova senha não sai de lá por SMTP; o PR #175 adiciona o envio pela API HTTPS da Brevo.
+> O Render gratuito bloqueia as portas de SMTP (25, 465, 587). Por isso o e-mail de nova senha sai pela API HTTPS da Brevo (`BREVO_API_KEY` e `MAIL_FROM`).
 
 ## Variáveis de ambiente
 
